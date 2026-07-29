@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run! para Artistas — Venda seus prints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FDFBF8;
+      --bg-warm: #EEE9E3;
+      --blush: #E7D9D6;
+      --blue: #87B2D5;
+      --pink: #F09EB4;
+      --lime: #D1E174;
+      --ink: #2B2225;
+      --muted: #6B5F62;
+      --line: #D9D2CB;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 100% 0%, rgba(135, 178, 213, 0.2), transparent 55%),
+        radial-gradient(ellipse 55% 40% at 0% 60%, rgba(209, 225, 116, 0.12), transparent 50%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    .label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--lime);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.95rem 1.4rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #FFBB00;
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn span { font-size: 1.1rem; line-height: 1; }
+
+    .hero {
+      position: relative;
+      padding: 2.75rem 0 3.25rem;
+      overflow: hidden;
+      background: var(--bg-warm);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: rgba(253, 251, 248, 0.9);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-inner {
+      max-width: 36rem;
+      animation: rise 0.7s ease both;
+    }
+
+    .hero-copy {
+      max-width: 36rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 4rem 0 4.5rem;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(
+          90deg,
+          rgba(253, 251, 248, 0.96) 0%,
+          rgba(253, 251, 248, 0.88) 42%,
+          rgba(253, 251, 248, 0.45) 100%
+        );
+      }
+
+      .hero-bg img {
+        object-position: center 40%;
+      }
+    }
+
+    .brand {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3rem, 10vw, 4.5rem);
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2rem, 5.5vw, 2.85rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .trust-strip span {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(253, 251, 248, 0.92);
+      border: 1px solid var(--line);
+      padding: 0.4rem 0.65rem;
+    }
+
+    .photo-slot {
+      position: relative;
+      background: linear-gradient(135deg, var(--bg-warm) 0%, var(--blush) 100%);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .photo-slot.empty {
+      display: grid;
+      place-items: center;
+      border: 1px dashed var(--line);
+    }
+
+    .photo-slot.empty::before {
+      content: attr(data-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 1.25rem;
+      max-width: 16rem;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section { padding: 3.5rem 0; }
+
+    .section .container > .section-head {
+      max-width: 34rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .client-block {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .client-inner {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+      min-width: 0;
+    }
+
+    @media (min-width: 900px) {
+      .client-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .client-copy {
+      max-width: 28rem;
+    }
+
+    .client-copy h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.4rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.65rem;
+    }
+
+    .client-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .client-visual .photo-slot {
+      aspect-ratio: 4 / 3;
+      min-height: 220px;
+    }
+
+    .calc-block {
+      padding: 3.5rem 0;
+      border-top: 1px solid rgba(253, 251, 248, 0.12);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .calc-inner {
+      display: grid;
+      gap: 2rem;
+      align-items: start;
+      min-width: 0;
+    }
+
+    @media (min-width: 900px) {
+      .calc-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+    }
+
+    .calc-copy {
+      max-width: 28rem;
+    }
+
+    .calc-copy h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.65rem;
+      color: var(--bg);
+    }
+
+    .calc-copy p {
+      color: rgba(253, 251, 248, 0.65);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .calc-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(43, 34, 37, 0.06);
+    }
+
+    .calc-card-head {
+      background: var(--lime);
+      color: #2B2225;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 1.15rem;
+    }
+
+    .calc-card-body {
+      padding: 1.25rem 1.15rem 1.35rem;
+      display: grid;
+      gap: 1.1rem;
+      color: #2B2225;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .calc-row span,
+    .calc-row strong {
+      color: #2B2225;
+    }
+
+    .calc-row strong {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .calc-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--line);
+      background: var(--bg-warm);
+      padding: 0.55rem 0.75rem;
+    }
+
+    .calc-input-wrap span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .calc-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .calc-input-wrap input::-webkit-outer-spin-button,
+    .calc-input-wrap input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .calc-slider-group {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .calc-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .calc-slider-head span,
+    .calc-slider-head strong {
+      color: #2B2225;
+    }
+
+    .calc-slider-head strong {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .calc-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--pct, 50%), var(--line) var(--pct, 50%), var(--line) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .calc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 0.25rem;
+      background: var(--bg);
+      border: 2px solid var(--lime);
+      box-shadow: 0 2px 6px rgba(43, 34, 37, 0.12);
+      cursor: pointer;
+    }
+
+    .calc-range::-moz-range-thumb {
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 0.25rem;
+      background: var(--bg);
+      border: 2px solid var(--lime);
+      box-shadow: 0 2px 6px rgba(43, 34, 37, 0.12);
+      cursor: pointer;
+    }
+
+    .calc-range::-moz-range-track {
+      height: 0.45rem;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .calc-result {
+      background: var(--lime);
+      color: #2B2225;
+      border-radius: 0.35rem;
+      padding: 1rem 1.15rem;
+      text-align: center;
+    }
+
+    .calc-result span {
+      display: block;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #2B2225;
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-result strong {
+      display: block;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: #2B2225;
+    }
+
+    .spec-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-band .section { padding: 3.5rem 0; }
+
+    .visual-break {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .visual-break img {
+      width: 100%;
+      max-height: 28rem;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .materials-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .materials-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .material {
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .material h3 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .material > p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .material-specs {
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .material-specs > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .material-specs > div:first-child { border-top: none; }
+
+    .material-specs dt {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .material-specs dd {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .sizes-block {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .sizes-block h3 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .sizes-note {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .sizes-block .sizes-note + h3 {
+      margin-top: 1.5rem;
+    }
+
+    .size-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 480px) {
+      .size-list { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .size-list { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .size-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .size-list strong {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      min-width: 1.75rem;
+    }
+
+    .size-list span {
+      color: var(--muted);
+    }
+
+    .spec-info-card {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    .spec-info-card strong {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .spec-info-card span {
+      color: var(--muted);
+    }
+
+    .how-block {
+      padding: 2.25rem 0 2.75rem;
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .how-block .section-head {
+      max-width: none;
+      margin-bottom: 1.35rem;
+    }
+
+    .how-block .section-head h2 {
+      margin-bottom: 0;
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      counter-reset: step;
+    }
+
+    @media (min-width: 640px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .steps {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.85rem;
+      }
+    }
+
+    .steps li {
+      counter-increment: step;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      display: block;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.2rem;
+      color: var(--lime);
+      background: var(--ink);
+      width: 1.65rem;
+      height: 1.65rem;
+      line-height: 1.65rem;
+      text-align: center;
+      border-radius: 0.2rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .steps strong {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.3;
+    }
+
+    .steps span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 1rem 1.75rem 1rem 0;
+      position: relative;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .faq-item[open] summary::after { content: "−"; }
+
+    .faq-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-bottom: 1rem;
+      max-width: 36rem;
+      line-height: 1.55;
+    }
+
+    .cta-mid {
+      background: var(--ink);
+      color: var(--bg);
+      text-align: center;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cta-mid .container h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      color: var(--bg);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-mid .container p {
+      color: rgba(253, 251, 248, 0.65);
+      font-size: 0.98rem;
+      max-width: 26rem;
+      margin: 0 auto 1.25rem;
+      line-height: 1.55;
+    }
+
+    .cta-band {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .cta-band .label { color: rgba(253, 251, 248, 0.55); }
+
+    .cta-band h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+    }
+
+    .cta-band p {
+      color: rgba(253, 251, 248, 0.65);
+      max-width: 26rem;
+      margin: 0 auto 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      padding: 2rem 1.5rem 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    footer em {
+      font-style: normal;
+      color: var(--ink);
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--pink);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--pink);
+      border-bottom-color: var(--lime);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-scale {
+        transform: translateY(16px) scale(0.98);
+      }
+
+      .reveal-scale.is-visible {
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-bg">
+      <img src="foto2.png" alt="" />
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="brand">Run!</p>
+          <h1>Ganhe dinheiro vendendo suas artes</h1>
+          <p class="hero-lead">Venda prints em nossa loja online! Queremos artistas para expandir nosso catálogo e você pode receber um valor justo pelo seu material. Faça parte. ✨</p>
+          <div class="hero-actions">
+            <a class="btn" href="#">Começar agora <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="trust-strip">
+            <span>Zero custo inicial</span>
+            <span>Você define o lucro</span>
+            <span>Envio para todo Brasil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="how-block" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">Como funciona</p>
+        <h2 id="how-title">Você cria, a gente produz</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Curadoria</strong>
+          <span>Selecione as obras e envie em baixa qualidade ou PDF para conferência.</span>
+        </li>
+        <li>
+          <strong>Arquivos finais</strong>
+          <span>Após a seleção, envie os arquivos na qualidade indicada para impressão.</span>
+        </li>
+        <li>
+          <strong>Defina seu preço</strong>
+          <span>Informe a tabela de preço por cada obra.</span>
+        </li>
+        <li>
+          <strong>Produção e distribuição</strong>
+          <span>A cada venda, produzimos e enviamos ao cliente pela loja online.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="calc-block" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="calc-inner">
+        <div class="calc-copy">
+          <h2 id="calc-title">Quanto você pode lucrar por mês?</h2>
+          <p>Simule seu faturamento com base no preço que você define e na quantidade de vendas que espera fazer por mês. A taxa fixa de R$40 por venda realizada da Run já entra no cálculo.</p>
+        </div>
+        <div class="calc-card" id="profit-calculator">
+          <div class="calc-card-head">Simulador de lucro</div>
+          <div class="calc-card-body">
+            <div class="calc-row">
+              <span>Taxa Run (fixa)</span>
+              <strong>R$ 40,00</strong>
+            </div>
+            <div class="calc-slider-group">
+              <div class="calc-slider-head">
+                <span>Venda por:</span>
+                <strong id="calc-sale-price">R$ 120,00</strong>
+              </div>
+              <input class="calc-range" type="range" id="calc-sale-slider" min="50" max="1000" value="120" aria-label="Preço de venda" />
+            </div>
+            <div class="calc-row">
+              <span>Seu lucro por venda</span>
+              <strong id="calc-profit-sale">R$ 80,00</strong>
+            </div>
+            <div class="calc-slider-group">
+              <div class="calc-slider-head">
+                <span>Vendas por mês:</span>
+                <strong id="calc-sales-month">10</strong>
+              </div>
+              <input class="calc-range" type="range" id="calc-month-slider" min="1" max="500" value="10" aria-label="Vendas por mês" />
+            </div>
+            <div class="calc-result">
+              <span>Em 30 dias você ganha</span>
+              <strong id="calc-total-profit">R$ 800,00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec-band" id="produto" aria-labelledby="spec-title">
+    <div class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">Especificações</p>
+          <h2 id="spec-title">Materiais e tamanhos</h2>
+        </div>
+        <div class="materials-grid">
+          <article class="material">
+            <h3>Canvas</h3>
+            <p>Um material que valoriza suas obras. Semelhante aos quadros de pintura, esse papel tem resistência e durabilidade.</p>
+            <dl class="material-specs">
+              <div><dt>Material</dt><dd>Papel texturizado tipo tela</dd></div>
+              <div><dt>Gramatura</dt><dd>280 g/m²</dd></div>
+              <div><dt>Acabamento</dt><dd>Fosco, sem reflexo</dd></div>
+              <div><dt>Margem</dt><dd>Sem margem ou 4 cm</dd></div>
+            </dl>
+          </article>
+          <article class="material">
+            <h3>Papel fotográfico</h3>
+            <p>Típico papel fotográfico, com impressão de alta definição, cores vivas e acabamento durável.</p>
+            <dl class="material-specs">
+              <div><dt>Tipo</dt><dd>Fosco</dd></div>
+              <div><dt>Gramatura</dt><dd>240 g/m²</dd></div>
+              <div><dt>Acabamento</dt><dd>Sem reflexo</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="sizes-block">
+          <h3>Tamanhos disponíveis</h3>
+          <ul class="size-list" aria-label="Tamanhos e medidas">
+            <li><strong>A4</strong> <span>21 × 29,7 cm</span></li>
+            <li><strong>A3</strong> <span>29,7 × 42 cm</span></li>
+            <li><strong>A2</strong> <span>42 × 59,4 cm</span></li>
+            <li><strong>A1</strong> <span>59,4 × 84,1 cm</span></li>
+            <li><strong>A0</strong> <span>84,1 × 118,9 cm</span></li>
+          </ul>
+          <p class="sizes-note">Todos os tamanhos podem ser impressos em <strong>paisagem</strong> ou <strong>retrato</strong> — você define a orientação de cada obra.</p>
+          <h3>Custo por venda</h3>
+          <div class="spec-info-card">
+            <strong>R$40</strong>
+            <span>por venda realizada. Taxa descontada no ato da venda.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-mid">
+    <div class="container">
+      <h2>Publique sua primeira arte</h2>
+      <p>Comece a vender hoje mesmo. Clique no botão abaixo.</p>
+      <a class="btn" href="#">Começar agora <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <section class="client-block" aria-labelledby="client-title">
+    <div class="container">
+      <div class="client-inner">
+        <div class="client-copy">
+          <p class="label">Aumente suas possibilidades</p>
+          <h2 id="client-title">Venda camisetas, moletons e outros produtos com suas artes</h2>
+          <p>Além de prints, temos um catálogo com diversos outros produtos para você estampar com sua arte.</p>
+          <a class="btn" href="#">Ver catálogo completo <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="client-visual">
+          <div class="photo-slot">
+            <img src="foto-produtos-1.png" alt="Produtos personalizados com artes de artistas" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visual-break" aria-label="Produtos com artes de artistas">
+    <img src="final.png" alt="Camisetas e prints com artes de artistas" />
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">PERGUNTAS FREQUENTES</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Qual meu custo inicial?</summary>
+          <p>Zero reais. Você não precisa pagar nada. Nós só descontamos a taxa fixa de R$40 por venda realizada.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Nós assinamos um contrato?</summary>
+          <p>Sim. Nós assinamos um contrato formalizando o funcionamento da venda e distribuição das obras.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como envio os arquivos das obras?</summary>
+          <p>Após selecionar as artes e tamanhos, você nos envia as imagens na qualidade adequada para impressão conforme medidas definidas. Orientamos o formato ideal no processo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como funciona o envio das obras para meus clientes?</summary>
+          <p>Nós inserimos seu produto na loja e geramos um link só seu e as vendas caem direto para você.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Vocês ajudam a divulgar minhas obras?</summary>
+          <p>Sim. Nós divulgamos suas obras através de produção de conteúdo nas redes sociais e anúncio pago.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Vendi. E agora?</summary>
+          <p>Nós inserimos seu produto na loja e geramos um link só seu e as vendas caem direto para você.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <p class="label">Próximo passo</p>
+      <h2>Comece a vender hoje mesmo</h2>
+      <p>Envie suas obras no botão abaixo.</p>
+      <a class="btn" href="#">ENVIAR AGORA <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <em>Run the Race!</em> Marca com propósito. ❤️ | <a href="https://www.instagram.com/runnnnn.club" target="_blank" rel="noopener noreferrer">@runnnnn.club</a>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var TAX = 40;
+      var saleSlider = document.getElementById('calc-sale-slider');
+      var monthSlider = document.getElementById('calc-month-slider');
+      var salePriceEl = document.getElementById('calc-sale-price');
+      var profitSaleEl = document.getElementById('calc-profit-sale');
+      var salesMonthEl = document.getElementById('calc-sales-month');
+      var totalProfitEl = document.getElementById('calc-total-profit');
+
+      function formatBRL(value) {
+        return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function setRangeFill(input) {
+        var min = Number(input.min);
+        var max = Number(input.max);
+        var val = Number(input.value);
+        var pct = ((val - min) / (max - min)) * 100;
+        input.style.setProperty('--pct', pct + '%');
+      }
+
+      function updateCalculator() {
+        var salePrice = Number(saleSlider.value);
+        var salesMonth = Number(monthSlider.value);
+        var profitPerSale = salePrice - TAX;
+        var monthlyProfit = profitPerSale * salesMonth;
+
+        salePriceEl.textContent = formatBRL(salePrice);
+        profitSaleEl.textContent = formatBRL(profitPerSale);
+        salesMonthEl.textContent = String(salesMonth);
+        totalProfitEl.textContent = formatBRL(monthlyProfit);
+
+        setRangeFill(saleSlider);
+        setRangeFill(monthSlider);
+      }
+
+      saleSlider.addEventListener('input', updateCalculator);
+      monthSlider.addEventListener('input', updateCalculator);
+
+      updateCalculator();
+    })();
+
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var groups = [
+        { sel: '.how-block .section-head', stagger: false },
+        { sel: '.how-block .steps li', stagger: true },
+        { sel: '.calc-copy', stagger: false },
+        { sel: '.calc-card', stagger: false },
+        { sel: '.spec-band .section-head', stagger: false },
+        { sel: '.spec-band .material', stagger: true },
+        { sel: '.spec-band .sizes-block', stagger: false },
+        { sel: '.cta-mid .container', stagger: false },
+        { sel: '.client-copy', stagger: false },
+        { sel: '.client-visual', stagger: false },
+        { sel: '.visual-break img', stagger: false, scale: true },
+        { sel: '#faq-title', stagger: false },
+        { sel: '.faq-item', stagger: true },
+        { sel: '.cta-band .container', stagger: false }
+      ];
+
+      var items = [];
+
+      groups.forEach(function (group) {
+        document.querySelectorAll(group.sel).forEach(function (el, i) {
+          el.classList.add(group.scale ? 'reveal-scale' : 'reveal');
+          if (group.stagger) {
+            el.style.transitionDelay = (i * 0.08) + 's';
+          }
+          items.push(el);
+        });
+      });
+
+      if (!items.length || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
